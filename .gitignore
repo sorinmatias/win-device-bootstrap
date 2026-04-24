@@ -1,0 +1,16 @@
+# Windows
+Thumbs.db
+desktop.ini
+
+# Logs (bootstrap writes to C:\Logs, but just in case)
+*.log
+logs/
+
+# Editor / IDE local state
+.vscode/
+.idea/
+.claude/
+
+# Local, machine-specific overrides (e.g. copies of scripts with tenant/sub/org filled in)
+*.local.ps1
+bootstrap/config/*.local.*

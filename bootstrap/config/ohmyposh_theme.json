@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "console_title_template": "{{ .Shell }} - {{ .Folder }}",
+  "blocks": [
+    {
+      "type": "prompt", "alignment": "left", "newline": true,
+      "segments": [
+        { "type": "os", "style": "diamond", "leading_diamond": "", "trailing_diamond": "",
+          "foreground": "#ffffff", "background": "#0078d4", "template": "  " },
+        { "type": "path", "style": "powerline", "powerline_symbol": "",
+          "foreground": "#ffffff", "background": "#005a9e",
+          "properties": { "style": "folder", "max_depth": 3 }, "template": "  {{ .Path }} " },
+        { "type": "git", "style": "powerline", "powerline_symbol": "",
+          "foreground": "#ffffff", "background": "#107c10",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#c50f1f{{ end }}",
+            "{{ if gt .Ahead 0 }}#ca5010{{ end }}",
+            "{{ if gt .Behind 0 }}#881798{{ end }}"
+          ],
+          "template": "  {{ .HEAD }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} ",
+          "properties": { "fetch_status": true } },
+        { "type": "azure", "style": "powerline", "powerline_symbol": "",
+          "foreground": "#ffffff", "background": "#0078d4",
+          "template": " ﴃ {{ .EnvironmentName }} ", "properties": { "source": "cli" } },
+        { "type": "kubectl", "style": "powerline", "powerline_symbol": "",
+          "foreground": "#ffffff", "background": "#326ce5",
+          "template": " ⎈ {{ .Context }}{{ if .Namespace }}/{{ .Namespace }}{{ end }} " },
+        { "type": "terraform", "style": "powerline", "powerline_symbol": "",
+          "foreground": "#ffffff", "background": "#7b42bc",
+          "template": "  {{ .WorkspaceName }} " }
+      ]
+    },
+    {
+      "type": "prompt", "alignment": "right",
+      "segments": [
+        { "type": "executiontime", "style": "plain", "foreground": "#f9d71c",
+          "template": "  {{ .FormattedMs }} ", "properties": { "threshold": 5000 } },
+        { "type": "time", "style": "plain", "foreground": "#aaaaaa",
+          "template": " {{ .CurrentDate | date \"15:04:05\" }} " }
+      ]
+    },
+    {
+      "type": "prompt", "alignment": "left", "newline": true,
+      "segments": [
+        { "type": "text", "style": "plain",
+          "foreground_templates": ["{{ if gt .Code 0 }}#c50f1f{{ end }}"],
+          "foreground": "#0078d4", "template": "❯ " }
+      ]
+    }
+  ]
+}
