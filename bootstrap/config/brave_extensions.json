@@ -1,0 +1,49 @@
+{
+  "_comment": [
+    "Brave extension policy for phase 10, split into three groups.",
+    "",
+    "  force   - applied via ExtensionInstallForcelist. Machine-wide policy: these",
+    "            CANNOT be disabled or removed by any user on the device until the",
+    "            policy is withdrawn. Reserve it for security-relevant extensions.",
+    "  recommend - applied via ExtensionSettings with installation_mode",
+    "            normal_installed. Installed automatically, but you keep the",
+    "            ability to disable or remove them. This is where personal and",
+    "            productivity extensions belong. The original version of this repo",
+    "            force-installed all of these, making a YouTube tweak and a focus",
+    "            timer permanent fixtures for every account on the machine.",
+    "  blocked - applied via ExtensionInstallBlocklist. Already-installed copies",
+    "            are disabled on next launch.",
+    "",
+    "Extension ids are carried over from the previous configuration and were not",
+    "independently re-verified against the Chrome Web Store."
+  ],
+  "updateUrl": "https://clients2.google.com/service/update2/crx",
+  "force": [
+    { "id": "nngceckbapebfimnlniiiahkandclblb", "name": "Bitwarden",       "why": "Password manager - should not be removable on a work device." },
+    { "id": "cjpalhdlnbpafiamejdnhcphjbkeiagm", "name": "uBlock Origin",   "why": "Content and script blocking. Note Brave Shields already covers much of this; keep it if you want uBO's filter lists specifically." }
+  ],
+  "recommend": [
+    { "id": "fcoeoabgfenejglbffodgkkbkcdhcgfn", "name": "Claude (Anthropic)" },
+    { "id": "bcjindcccaagfpapjjmafapmmgkkhgoa", "name": "JSON Formatter",       "why": "Readable ARM/Terraform state and REST payloads in the browser." },
+    { "id": "bkhaagjahfmjljalopjnoealnfndnagc", "name": "Octotree",             "why": "Repository tree for GitHub." },
+    { "id": "idgpnmonknjnojddfkpgkljpfnnfcklj", "name": "ModHeader",            "why": "Inject headers when testing APIM policies and App Service auth." },
+    { "id": "eimadpbcbfnmbkopoojfekhnkhdbieeh", "name": "Dark Reader" },
+    { "id": "gppongmhjkpfnbhagpmjfkannfbllamg", "name": "Wappalyzer" },
+    { "id": "ldgfbffkinooeloadekpmfoklnobpien", "name": "Raindrop.io" },
+    { "id": "ckkdlimhmcjmikdlpkmbgfkaikojcbjk", "name": "Markdown Viewer" },
+    { "id": "oejgccbfbmkkpaidnkphaiaecficdnfn", "name": "Toggl Track" },
+    { "id": "okfkdaglfjjjfefdcppliegebpoegaii", "name": "Scribe" },
+    { "id": "ljflmlehinmoeknoonhibbjpldiijjmm", "name": "Speechify" },
+    { "id": "laankejkbhbdhmipfmgcngdelahlfoji", "name": "StayFocusd" },
+    { "id": "ponfpcnoihfmfllpaingbgckeeldkhle", "name": "Enhancer for YouTube" },
+    { "id": "khncfooichmfjbepaaaebmommgaepoid", "name": "Unhook (YouTube)" }
+  ],
+  "blocked": [
+    { "id": "hdokiejnpimakedhajhdlcegeplioahd", "name": "LastPass",                        "why": "Superseded by Bitwarden; 2022 breach." },
+    { "id": "agplbamogoflhammoccnkehefjgkcncl", "name": "Gener8",                          "why": "Monetizes browsing data." },
+    { "id": "eiimnmioipafcokbfikbljfdeojpcgbh", "name": "BlockSite",                       "why": "Duplicate of StayFocusd." },
+    { "id": "kohfgcgbkjodfcfkcackpagifgbcmimk", "name": "NaturalReader",                   "why": "Duplicate of Speechify." },
+    { "id": "lmjegmlicamnimmfhcmpkclmigmmcbeh", "name": "Application Launcher For Drive",  "why": "Deprecated by Google." },
+    { "id": "efaidnbmnnnibpcajpcglclefindmkaj", "name": "Adobe Acrobat",                   "why": "Brave renders PDFs natively." }
+  ]
+}

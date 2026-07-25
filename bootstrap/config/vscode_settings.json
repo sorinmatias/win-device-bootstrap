@@ -1,0 +1,169 @@
+{
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.formatOnSave": true,
+  "editor.minimap.enabled": false,
+  "editor.rulers": [100],
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.stickyScroll.enabled": true,
+  "editor.suggestSelection": "first",
+  "editor.inlineSuggest.enabled": true,
+  "editor.renderWhitespace": "boundary",
+
+  "files.autoSave": "onFocusChange",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.exclude": {
+    "**/.terraform": true,
+    "**/__pycache__": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true
+  },
+  "files.watcherExclude": {
+    "**/.terraform/**": true,
+    "**/node_modules/**": true,
+    "**/obj/**": true,
+    "**/bin/**": true
+  },
+  "search.exclude": {
+    "**/.terraform": true,
+    "**/node_modules": true,
+    "**/*.tfstate*": true
+  },
+
+  "files.associations": {
+    "*.tfstate": "json",
+    "*.tfstate.backup": "json",
+    "*.bicepparam": "bicep-params",
+    "azure-pipelines.yml": "azure-pipelines",
+    "azure-pipelines*.yml": "azure-pipelines",
+    "*.pipeline.yml": "azure-pipelines",
+    ".azure-pipelines/**/*.yml": "azure-pipelines",
+    "**/pipelines/**/*.yml": "azure-pipelines",
+    "**/templates/**/*.yml": "azure-pipelines"
+  },
+
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.copyOnSelection": true,
+
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.editor.enablePreview": false,
+  "workbench.startupEditor": "none",
+  "workbench.tree.indent": 16,
+
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.pruneOnFetch": true,
+  "git.branchProtection": ["main", "master"],
+  "gitlens.currentLine.enabled": false,
+  "gitlens.codeLens.enabled": false,
+
+  "terraform.languageServer.enable": true,
+  "terraform.validation.enableEnhancedValidation": true,
+  "terraform.codelens.referenceCount": true,
+  "terraform.experimentalFeatures.validateOnSave": true,
+  "terraform.experimentalFeatures.prefillRequiredFields": true,
+
+  "[terraform]": {
+    "editor.defaultFormatter": "hashicorp.terraform",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[terraform-vars]": {
+    "editor.defaultFormatter": "hashicorp.terraform",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[hcl]": {
+    "editor.tabSize": 2
+  },
+  "[bicep]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-bicep",
+    "editor.tabSize": 2
+  },
+  "[bicep-params]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-bicep",
+    "editor.tabSize": 2
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.tabSize": 2,
+    "editor.autoIndent": "keep",
+    "editor.quickSuggestions": { "other": true, "comments": false, "strings": true }
+  },
+  "[azure-pipelines]": {
+    "editor.tabSize": 2,
+    "editor.autoIndent": "keep"
+  },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": { "other": false, "comments": false, "strings": false }
+  },
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.powershell",
+    "editor.tabSize": 4
+  },
+  "[dockerfile]": { "editor.defaultFormatter": "docker.docker" },
+
+  "yaml.format.enable": true,
+  "yaml.validate": true,
+  "yaml.completion": true,
+  "yaml.schemas": {
+    "https://json.schemastore.org/github-workflow.json": [
+      ".github/workflows/*.yml",
+      ".github/workflows/*.yaml"
+    ],
+    "https://json.schemastore.org/ansible-playbook.json": [
+      "playbooks/**/*.yml",
+      "*playbook*.yml"
+    ],
+    "https://json.schemastore.org/chart.json": ["**/Chart.yaml"],
+    "https://json.schemastore.org/kustomization.json": ["**/kustomization.yaml"]
+  },
+
+  "powershell.codeFormatting.preset": "OTBS",
+  "powershell.codeFormatting.useCorrectCasing": true,
+  "powershell.integratedConsole.showOnStartup": false,
+  "powershell.scriptAnalysis.enable": true,
+
+  "python.terminal.activateEnvironment": true,
+  "ansible.validation.lint.enabled": true,
+
+  "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+  "errorLens.excludeBySource": ["cSpell"],
+  "cSpell.words": [
+    "azurerm",
+    "azapi",
+    "bicep",
+    "kubectl",
+    "kubelogin",
+    "terragrunt",
+    "tfvars",
+    "tfstate",
+    "hashicorp",
+    "kustomize",
+    "Infracost",
+    "conftest",
+    "sops",
+    "kusto",
+    "onboarded",
+    "pipx",
+    "winget"
+  ],
+
+  "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "NOTE", "XXX"],
+
+  "redhat.telemetry.enabled": false,
+  "telemetry.telemetryLevel": "error",
+  "update.showReleaseNotes": false,
+  "explorer.confirmDragAndDrop": false,
+  "security.workspace.trust.untrustedFiles": "prompt"
+}

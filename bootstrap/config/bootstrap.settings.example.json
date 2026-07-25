@@ -1,0 +1,172 @@
+{
+  "_comment": [
+    "Copy this file to bootstrap.settings.json and fill in what applies to you.",
+    "bootstrap.settings.json is gitignored, so your tenant IDs and identity stay local.",
+    "Every key is optional: this file supplies the defaults, and your copy is layered",
+    "on top, so you only need to list what you want to change. Blank strings are",
+    "treated as 'not set' - the phase either prompts for them or skips that step.",
+    "",
+    "This file doubles as the schema. If you add a key here, Get-ConfigValue can read it."
+  ],
+
+  "identity": {
+    "gitUserName": "",
+    "gitUserEmail": ""
+  },
+
+  "azure": {
+    "tenantId": "",
+    "subscription": "",
+    "defaultLocation": "westeurope",
+    "defaultResourceGroup": "",
+    "devopsOrg": "",
+    "devopsProject": "",
+    "loginWithDeviceCode": false,
+    "collectTelemetry": false
+  },
+
+  "git": {
+    "_comment": "sshKeyType ed25519 is right for GitHub and Azure DevOps over SSH.",
+    "generateSshKey": true,
+    "sshKeyType": "ed25519",
+    "sshKeyPath": "",
+    "useOnePasswordAgent": false,
+    "autocrlf": "false",
+    "configureDeltaPager": true,
+    "uploadSshKeyToGitHub": false
+  },
+
+  "windows": {
+    "_comment": [
+      "enableHyperV is skipped automatically on Windows Home, which has no Hyper-V.",
+      "longPaths is the one to keep on: without it .terraform provider paths and",
+      "node_modules routinely exceed the legacy 260-character MAX_PATH limit."
+    ],
+    "enableWsl": true,
+    "enableHyperV": true,
+    "enableContainers": true,
+    "enableSandbox": false,
+    "enableLongPaths": true,
+    "enableDeveloperMode": true,
+    "showFileExtensions": true,
+    "showHiddenFiles": false,
+    "disableSleepWhenPluggedIn": true,
+    "configureDefenderExclusions": true,
+    "defenderExclusionPaths": [],
+    "defenderExclusionProcesses": [
+      "node.exe",
+      "terraform.exe",
+      "dotnet.exe",
+      "msbuild.exe",
+      "git.exe",
+      "python.exe",
+      "docker.exe"
+    ]
+  },
+
+  "packages": {
+    "_comment": "installOptional pulls in the entries flagged optional in winget_packages.json.",
+    "installOptional": false
+  },
+
+  "shell": {
+    "_comment": [
+      "installAzModule pulls the full Az module (large, several minutes).",
+      "graphModules lists Microsoft.Graph submodules to install instead of the",
+      "~1 GB Microsoft.Graph meta-module. Add submodules as you need them."
+    ],
+    "installAzModule": true,
+    "installAzPredictor": true,
+    "graphModules": [
+      "Microsoft.Graph.Authentication",
+      "Microsoft.Graph.Identity.DirectoryManagement",
+      "Microsoft.Graph.Users",
+      "Microsoft.Graph.Groups"
+    ],
+    "setWindowsTerminalDefault": true,
+    "profileScope": "CurrentUser"
+  },
+
+  "vscode": {
+    "_comment": [
+      "installExtensions=false still writes settings.json, useful on a re-run.",
+      "installOptional pulls in the heavier extensions flagged optional in",
+      "vscode_extensions.json (SonarQube, Snyk, Playwright, SQLTools and so on).",
+      "Extension count costs editor startup time, so it is off by default."
+    ],
+    "installExtensions": true,
+    "installOptional": false,
+    "removeDeprecatedExtensions": true,
+    "writeSettings": true,
+    "fontFamily": "'JetBrainsMono Nerd Font', Consolas, monospace",
+    "colorTheme": "One Dark Pro Darker"
+  },
+
+  "runtimes": {
+    "_comment": [
+      "dotnetSdks: 10 is the current LTS (support to Nov 2028). 8 and 9 both reach",
+      "end of support on 2026-11-10, so pin new work to 10 and keep 8 only for",
+      "existing projects.",
+      "pythonCliTools are installed with pipx into isolated venvs rather than into",
+      "the system interpreter, which keeps global Python clean and PEP 668 happy."
+    ],
+    "nodeVersion": "lts",
+    "installNode": true,
+    "installPython": true,
+    "installDotnet": true,
+    "dotnetSdks": ["10", "8"],
+    "pythonPackage": "Python.Python.3.13",
+    "npmGlobals": [
+      "yarn",
+      "pnpm",
+      "typescript",
+      "ts-node",
+      "azurite",
+      "@azure/static-web-apps-cli",
+      "prettier",
+      "eslint",
+      "nodemon",
+      "http-server"
+    ],
+    "pythonCliTools": [
+      "ansible-core",
+      "ansible-lint",
+      "checkov",
+      "pre-commit",
+      "poetry",
+      "black",
+      "ruff",
+      "mypy",
+      "httpie",
+      "yamllint"
+    ],
+    "dotnetTools": [
+      "dotnet-ef",
+      "dotnet-outdated-tool"
+    ]
+  },
+
+  "cloudSync": {
+    "_comment": [
+      "configureOneDriveKfm writes machine-wide Known Folder Move policy and needs",
+      "a real tenant GUID. It is off by default because the previous version of this",
+      "repo wrote the literal placeholder string into HKLM as a policy value."
+    ],
+    "setupOneDrive": true,
+    "configureOneDriveKfm": false,
+    "oneDriveTenantId": "",
+    "setupGoogleDrive": true
+  },
+
+  "brave": {
+    "_comment": [
+      "forceInstall uses machine-wide enterprise policy: those extensions cannot be",
+      "removed by any user until the policy is withdrawn. Reserve it for security",
+      "relevant extensions. Everything in the 'recommend' group is installed normally",
+      "and stays user-removable."
+    ],
+    "applyPolicy": true,
+    "forceInstallSecurityExtensions": true,
+    "recommendPersonalExtensions": true
+  }
+}

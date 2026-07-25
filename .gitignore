@@ -2,7 +2,8 @@
 Thumbs.db
 desktop.ini
 
-# Logs (bootstrap writes to C:\Logs, but just in case)
+# Logs. The bootstrap writes to %ProgramData%\win-device-bootstrap\logs, but
+# keep these here in case anyone redirects with -LogDirectory.
 *.log
 logs/
 
@@ -11,6 +12,15 @@ logs/
 .idea/
 .claude/
 
-# Local, machine-specific overrides (e.g. copies of scripts with tenant/sub/org filled in)
-*.local.ps1
+# Test output
+testresults.xml
+
+# --- Machine-specific configuration -----------------------------------------
+# The real settings file holds tenant ids, subscription names, Azure DevOps org
+# URLs and your git identity. Only the .example file is committed.
+bootstrap/config/bootstrap.settings.json
 bootstrap/config/*.local.*
+*.local.ps1
+
+# Backups written before any file is modified (Backup-File in lib/Common.ps1)
+*.bak-*
